@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task & Earn</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f0f2f5; color: #1c1e21; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        .points-box { font-size: 40px; color: #42b72a; margin: 20px 0; font-weight: bold; background: #f0fdf0; padding: 10px; border-radius: 10px; }
+        button { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        .task-btn { background: #1877f2; color: white; }
+        .refer-btn { background: #ff9900; color: white; }
+        button:disabled { background: #ccd0d5; color: #8d949e; cursor: not-allowed; }
+        hr { border: 0; border-top: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Task Rewards</h1>
+        <p>Complete tasks and refer friends to earn!</p>
+        <div class="points-box"><span id="points">0</span> pts</div>
+        
+        <h3>Daily Tasks</h3>
+        <button class="task-btn" onclick="completeTask(this)">Follow on X (+1)</button>
+        <button class="task-btn" onclick="completeTask(this)">Join Telegram (+1)</button>
+
+        <hr>
+
+        <h3>Invite Friends</h3>
+        <p>Your Code: <strong>DESTINY-PRO</strong></p>
+        <button class="refer-btn" onclick="copyRef()">Copy Referral Link (+5)</button>
+    </div>
+
+    <script>
+        let score = 0;
+        function completeTask(btn) {
+            score += 1;
+            document.getElementById('points').innerText = score;
+            btn.disabled = true;
+            btn.innerText = "Completed!";
+        }
+        function copyRef() {
+            navigator.clipboard.writeText("https://yourlink.com/ref/destiny");
+            alert("Referral link copied! You'll get 5 points when they join.");
+            // For demo:
+            score += 5;
+            document.getElementById('points').innerText = score;
+        }
+    </script>
+</body>
+</html>
